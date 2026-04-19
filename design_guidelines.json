@@ -1,0 +1,120 @@
+{
+  "project_name": "Forge Mind",
+  "theme": "dark",
+  "archetype": "Industrial Forge (Hybrid 2 & 4)",
+  "vibe": "Matte dark metals, glowing embers, raw data. Powerful, intimate, private command center.",
+  "colors": {
+    "background": "#09090B",
+    "surface": "#18181B",
+    "surface_hover": "#27272A",
+    "border": "#27272A",
+    "border_focus": "#EA580C",
+    "primary": "#EA580C",
+    "primary_hover": "#F97316",
+    "primary_subtle": "#431407",
+    "text_primary": "#FAFAFA",
+    "text_secondary": "#A1A1AA",
+    "text_inverse": "#09090B",
+    "success": "#16A34A",
+    "danger": "#DC2626"
+  },
+  "typography": {
+    "font_families": {
+      "headings": "Cabinet Grotesk, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl tracking-tight font-black",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-bold",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-zinc-400",
+      "overline": "text-xs uppercase tracking-[0.2em] text-orange-600 font-bold"
+    },
+    "rules": [
+      "Headings must use Cabinet Grotesk with tight tracking.",
+      "Never use Inter or generic sans for headings.",
+      "Logs, JSON outputs, and memory items must use JetBrains Mono.",
+      "Overlines must be uppercase, tiny, wide spacing."
+    ]
+  },
+  "spacing_and_layout": {
+    "grid_system": "Control Room Grid (Density, Data Correlation)",
+    "spacing_scale": "p-4, p-6, p-8 for containers. Generous spacing for breathing room.",
+    "surface_strategy": "Grid Borders (The Technical Look). Expose the skeleton. No heavy drop shadows. Use 1px borders.",
+    "alignment": "Left-align paragraphs, inputs, and dense content. Asymmetry is preferred over perfect centering."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-orange-600 text-zinc-50 hover:bg-orange-500 rounded-none border border-transparent font-bold",
+      "secondary": "bg-transparent text-zinc-300 hover:text-white border border-zinc-700 hover:border-zinc-500 rounded-none",
+      "ghost": "bg-transparent text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 rounded-none"
+    },
+    "inputs": {
+      "base": "bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 focus:outline-none transition-colors"
+    },
+    "chat_interface": {
+      "ai_bubble": "bg-transparent border-l-2 border-orange-600 pl-4 py-2 my-4 text-zinc-100 font-body",
+      "user_bubble": "bg-zinc-900 border border-zinc-800 p-4 my-4 ml-auto max-w-[80%] text-zinc-300 font-body",
+      "typing_indicator": "text-orange-600 font-mono text-sm animate-pulse"
+    },
+    "file_upload_zone": {
+      "default": "border-2 border-dashed border-zinc-700 bg-zinc-900/50 p-12 text-center transition-all",
+      "drag_active": "border-orange-600 bg-orange-950/20 text-orange-500"
+    },
+    "cards_and_panels": {
+      "base": "bg-zinc-900/80 border border-zinc-800 rounded-none",
+      "gatekeeper_pending": "border-l-4 border-l-orange-600 bg-zinc-900 shadow-[0_0_15px_rgba(234,88,12,0.1)] relative overflow-hidden"
+    }
+  },
+  "motion_and_interactions": {
+    "hover_states": "Crisp transitions. Borders lighten, subtle background shifts.",
+    "focus_states": "High contrast rings (orange). Essential for accessibility.",
+    "gatekeeper_alert": "Use a slow pulsing glow or a moving linear gradient on the border to indicate a pending critical action.",
+    "transitions": "transition-all duration-200 ease-in-out"
+  },
+  "assets_and_media": {
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "style": "Regular or Duotone weight. Sharp, technical.",
+      "installation": "yarn add @phosphor-icons/react"
+    },
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/10992878/pexels-photo-10992878.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "login_background",
+        "description": "Glowing embers. Use for the login screen background with a heavy dark overlay (bg-black/80) so the authentication form remains legible."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1666392420593-5d04ba140113?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxkYXJrJTIwbWV0YWwlMjB0ZXh0dXJlfGVufDB8fHx8MTc3NjY0Mjg0MHww&ixlib=rb-4.1.0&q=85",
+        "category": "texture_overlay",
+        "description": "Dark metal texture. Can be used at 5% opacity overlaid on the sidebar or header to give an industrial feel."
+      }
+    ]
+  },
+  "testing": {
+    "rules": [
+      "All interactive elements MUST have a data-testid attribute.",
+      "Format: kebab-case, role-based. Example: data-testid='chat-submit-button', data-testid='memory-delete-button'."
+    ]
+  },
+  "instructions_to_main_agent": {
+    "frameworks_and_libraries": [
+      "Install @phosphor-icons/react for icons.",
+      "Install framer-motion for UI transitions and the gatekeeper pending state.",
+      "Install react-dropzone for the large file upload area.",
+      "Add custom fonts (Cabinet Grotesk, IBM Plex Sans, JetBrains Mono) via Google Fonts or standard imports in index.css."
+    ],
+    "shadcn_customization": [
+      "Modify shadcn component defaults in tailwind.config.js to remove all rounded corners (use rounded-none or rounded-sm max) to maintain the brutalist industrial aesthetic.",
+      "Override default colors to the zinc and orange scale provided.",
+      "Avoid Card components with heavy drop shadows; use flat borders instead."
+    ],
+    "layout_structure": [
+      "Use a fixed sidebar for navigation.",
+      "Main content area should be 100vh, hiding the scrollbar on the main container but allowing internal scrolling for chat/lists.",
+      "Implement a system-aware dark mode but FORCE the theme to dark as this is a command center."
+    ]
+  }
+}
