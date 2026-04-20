@@ -24,9 +24,11 @@ class Intent:
 # Regex patterns (case-insensitive, accent-tolerant via str.lower + normalisation)
 _LEARN_RE = re.compile(r"^\s*(aprenda\s+que|lembre-?se\s+(disso|que|disto)|memorize(\s+isto)?|guarde\s+na\s+memoria|anota(\s+ai)?)\s*[:,\-]?\s*(.*)", re.IGNORECASE | re.DOTALL)
 _VOICE_RE = re.compile(r"^\s*(fale|diga(\s+em\s+voz)?|me\s+responda?\s+em\s+voz|responda\s+em\s+(voz|audio)|audio\s+por\s+favor|quero\s+(ouvir|em\s+audio)|gere\s+o\s+audio)\s*[:,\-]?\s*(.*)", re.IGNORECASE | re.DOTALL)
+# Verb alternation covering indicative (cria/gera) + subjunctive/imperative (crie/gere/escreva/monte/produza/faca) forms
+_VERB_CREATE = r"(?:cria(?:r)?|crie|gera(?:r)?|gere|escreva?|monta(?:r)?|monte|produza(?:r)?|produz|faca|faz|faca\s+ai|faz\s+ai|constr(?:oi|ua|uir)|desenvolva?|implemente?|elabor[ea])"
 _DISCORD_RE = re.compile(r"\b(bot|robo)\s+(do|de|para|pro|pra)\s+discord\b|\bdiscord\s+bot\b", re.IGNORECASE)
-_SITE_RE = re.compile(r"\b(cria(r)?|gera(r)?|faca|faz)\s+(um(a)?\s+)?(site|pagina|landing|portfolio|html|webapp|aplicacao\s+web|react\s+app)\b", re.IGNORECASE)
-_CODE_RE = re.compile(r"\b(cria(r)?|gera(r)?|escreva?)\s+(um(a)?\s+)?(script|codigo|função|api|endpoint|servidor|backend|frontend)\b", re.IGNORECASE)
+_SITE_RE = re.compile(rf"\b{_VERB_CREATE}\s+(um(a)?\s+)?(site|pagina|landing|portfolio|html|webapp|aplicacao\s+web|react\s+app)\b", re.IGNORECASE)
+_CODE_RE = re.compile(rf"\b{_VERB_CREATE}\s+(um(a)?\s+)?(script|codigo|função|funcao|api|endpoint|servidor|backend|frontend)\b", re.IGNORECASE)
 
 
 def _normalize(s: str) -> str:

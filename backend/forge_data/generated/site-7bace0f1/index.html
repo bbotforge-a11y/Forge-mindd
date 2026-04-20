@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forja Café - Seu Café Especial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">Forja Café</h1>
+            <nav>
+                <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+                <ul class="nav-menu">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Onde a paixão pelo café encontra a arte.</h2>
+                <p>Descubra sabores únicos e momentos inesquecíveis em cada xícara.</p>
+                <a href="#menu" class="btn">Explore Nosso Menu</a>
+            </div>
+        </section>
+
+        <section id="about" class="about-us">
+            <div class="container">
+                <h3>Nossa História e Paixão</h3>
+                <p>Na Forja Café, cada grão é selecionado com carinho e torrado à perfeição para entregar uma experiência sensorial incomparável. Fundada com a missão de criar um refúgio para amantes do café, unimos tradição e inovação em cada xícara que servimos.</p>
+                <p>Nosso ambiente acolhedor e rústico é perfeito para um encontro, uma leitura tranquila ou para impulsionar sua criatividade. Venha nos visitar e sinta a diferença de um café feito com alma, desde o grão até a sua mesa.</p>
+            </div>
+        </section>
+
+        <section id="menu" class="menu-highlights">
+            <div class="container">
+                <h3>Destaques do Menu</h3>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1511920170033-085bbdfd274f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Espresso Intenso">
+                        <h4>Espresso Intenso</h4>
+                        <p>Um clássico robusto e aromático, para despertar seus sentidos logo pela manhã.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1521302090412-dfa68c74be59?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Latte Caramelizado">
+                        <h4>Latte Caramelizado</h4>
+                        <p>A cremosidade do leite combinada com o doce toque do caramelo, uma delícia a cada gole.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1549428522-d02f5a65c92c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Moka Especial">
+                        <h4>Moka Especial</h4>
+                        <p>Café rico, chocolate derretido e vapor de leite para uma indulgência perfeita.</p>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1620937841785-5b800547ef5c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Pão de Queijo Gourmet">
+                        <h4>Pão de Queijo Gourmet</h4>
+                        <p>Nosso pão de queijo quentinho e crocante, a dupla perfeita para o seu café.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-us">
+            <div class="container">
+                <h3>Fale Conosco</h3>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h4>Visite-nos</h4>
+                        <p>Rua do Café Especial, 123<br>Bairro Grão Mestre, Cidade do Café<br>CEP: 12345-678</p>
+                        <p><strong>Telefone:</strong> (11) 98765-4321</p>
+                        <p><strong>Email:</strong> contato@forjacafe.com</p>
+                        <h4>Horário de Funcionamento</h4>
+                        <p>Segunda a Sexta: 8h - 19h</p>
+                        <p>Sábado: 9h - 18h</p>
+                        <p>Domingo: Fechado</p>
+                    </div>
+                    <form class="contact-form">
+                        <h4>Envie uma Mensagem</h4>
+                        <div class="form-group">
+                            <label for="name">Nome:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem:</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Forja Café. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><img src="https://img.icons8.com/ios-filled/24/ffffff/facebook-new.png" alt="Facebook"></a>
+                <a href="#" aria-label="Instagram"><img src="https://img.icons8.com/ios-filled/24/ffffff/instagram-new.png" alt="Instagram"></a>
+                <a href="#" aria-label="Twitter"><img src="https://img.icons8.com/ios-filled/24/ffffff/twitter--v1.png" alt="Twitter"></a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
