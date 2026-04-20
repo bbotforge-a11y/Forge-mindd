@@ -49,18 +49,20 @@ Evolve the private Telegram bot `@MeuForgeMindBot` (owner: Joaovitor, chat_id `5
 - **Joaovitor (admin, only user)** — chat_id `5719850381`. Uses both Telegram and web. Technical, expects natural language.
 
 ## What's been implemented — 2026-04-20
-- Telegram bot (polling): text, photo (vision), document (extraction), implicit voice reply detection.
+- Telegram bot (polling): text, photo (vision), document (extraction), voice message (Whisper STT with OGG→MP3 via ffmpeg), approval inline keyboard (✅ Aprovar / ❌ Rejeitar).
 - `/message` orchestrator with intent routing covering indicative + subjunctive PT-BR verbs (`crie/gere/escreva/monte/produza`).
 - Discord bot + static site code generators (ZIP packaging + preview endpoint).
+- **Gatekeeper wiring**: `autonomy_level=gatekeeper|manual` creates an approval row and defers the generator. Approving (web `POST /approvals/{id}/decide?decision=approved` or Telegram inline button) runs `execute_approval()` which produces the ZIP and attaches it to the original channel (web chat log or Telegram message).
+- **Whisper STT** (`POST /api/forge-mind/transcribe` + Telegram voice handler): prefers user-supplied `OPENAI_API_KEY`, falls back to `EMERGENT_LLM_KEY`. Friendly PT-BR error when proxy auth fails.
 - Long-term vector memory via ChromaDB; auto-save on `Aprenda que…` / `Lembre-se disso…`.
 - Edge TTS with voice selection; automatic reply when intent=voice or "fale isso"-like phrases.
 - React cockpit at `/forge-mind` (login → chat, files vault, memory panel, gatekeeper approvals, settings) with forge-themed dark UI.
 - Full MongoDB persistence (messages/files/approvals/settings).
 - Backend tests (pytest) verifying all endpoints against live preview URL — 22 passed, 2 spec-accepted skips, 1 intent regression xfail that is now FIXED.
+- Token rotation: current token stored in `/app/backend/.env` as `TELEGRAM_BOT_TOKEN`.
 
 ## Prioritized backlog
-- **P1**: Telegram voice-message transcription (Whisper via Emergent LLM Key) — currently just replies "digite em texto".
-- **P1**: Gatekeeper wiring for generator actions (create an approval row before ZIP is returned when autonomy=manual).
+- **P1**: Emergent Whisper proxy authentication — currently upstream returns `sk-proj` auth error. Needs either Emergent infra fix or user-supplied `OPENAI_API_KEY`.
 - **P2**: Webhook mode (optional) — polling is fine for now.
 - **P2**: Auto-deploy generated sites/bots (Vercel/Netlify API) once Joaovitor shares API keys.
 - **P2**: Semantic search in memory panel (UI).

@@ -84,6 +84,8 @@ class MessageResponse(BaseModel):
     attachments: List[dict] = Field(default_factory=list)
     audio_url: Optional[str] = None
     voice_requested: bool = False
+    approval_id: Optional[str] = None
+    gatekeeper_pending: bool = False
 
 
 class LearnRequest(BaseModel):
@@ -162,6 +164,8 @@ async def message(req: MessageRequest):
         attachments=result.get("attachments", []),
         audio_url=audio_url,
         voice_requested=voice_wanted,
+        approval_id=result.get("approval_id"),
+        gatekeeper_pending=bool(result.get("gatekeeper_pending")),
     )
 
 
@@ -230,6 +234,16 @@ async def approvals_list(x_forge_chat_id: Optional[str] = Header(default=None), 
 @fm.post("/approvals/{approval_id}/decide")
 async def approvals_decide(approval_id: str, decision: str, chat_id: str):
     _check_admin(chat_id)
+    if decision not in ("approved", "rejected"):
+        raise HTTPException(status_code=400, detail="Invalid decision")
+
+    if decision == "approved":
+        try:
+            await orchestrator.execute_approval(approval_id)
+        except Exception as e:
+            logger.exception("execute_approval failed")
+            raise HTTPException(status_code=500, detail=f"Execution failed: {e}")
+
     rec = await storage.decide_approval(approval_id, decision)
     if not rec:
         raise HTTPException(status_code=400, detail="Invalid decision")
@@ -257,6 +271,25 @@ async def tts_synth(req: TTSRequest):
     settings_doc = await storage.get_settings()
     path = await tts.synthesize(req.text, voice=settings_doc.get("voice_name", tts.DEFAULT_VOICE))
     return {"audio_url": f"/api/forge-mind/audio/{path.stem}"}
+
+
+@fm.post("/transcribe")
+async def transcribe(
+    file: UploadFile = File(...),
+    chat_id: str = Form(...),
+    language: str = Form("pt"),
+):
+    _check_admin(chat_id)
+    from forge_mind import stt as stt_mod
+    data = await file.read()
+    if not data:
+        raise HTTPException(status_code=400, detail="Empty audio")
+    ext = Path(file.filename or "audio.bin").suffix or ".ogg"
+    try:
+        text = await stt_mod.transcribe_bytes(data, source_ext=ext, language=language or "pt")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Transcription failed: {e}")
+    return {"text": text}
 
 
 @fm.get("/audio/{file_id}")
