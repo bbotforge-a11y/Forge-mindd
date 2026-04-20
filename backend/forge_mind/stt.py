@@ -43,11 +43,16 @@ _NATIVE_EXTS = {".mp3", ".mp4", ".mpeg", ".mpga", ".m4a", ".wav", ".webm"}
 
 def _friendly_error(err: Exception) -> str:
     msg = str(err)
+    if "RateLimitError" in msg or "exceeded your current quota" in msg or "insufficient_quota" in msg:
+        return (
+            "sua chave OpenAI está sem crédito/cota. Adicione billing em "
+            "https://platform.openai.com/account/billing ou cole outra chave em `OPENAI_API_KEY` no "
+            "`/app/backend/.env` e reinicie o backend."
+        )
     if "AuthenticationError" in msg or "Incorrect API key" in msg:
         return (
-            "o proxy Emergent está recusando a autenticação para o Whisper no momento. "
-            "Para destravar a transcrição, adicione `OPENAI_API_KEY=sk-...` (sua chave da OpenAI) em "
-            "`/app/backend/.env` e reinicie o backend. O resto do app segue usando a Emergent LLM Key normalmente."
+            "a autenticação com o Whisper falhou. Verifique `OPENAI_API_KEY` em "
+            "`/app/backend/.env` ou aguarde o proxy Emergent voltar."
         )
     return msg
 
